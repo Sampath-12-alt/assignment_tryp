@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   ImageBackground,
+  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated from 'react-native-reanimated';
@@ -14,12 +15,14 @@ import { colors } from '../theme/colors';
 import { spacing, borderRadius } from '../theme/spacing';
 import { typography } from '../theme/typography';
 import { homeAnimations } from '../animations/screenAnimations';
-
+ 
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1600';
-
+ 
 const SearchBar: React.FC = () => {
   const insets = useSafeAreaInsets();
-
+  const { width } = useWindowDimensions();
+  const isMobile = width < 768;
+ 
   return (
     <View style={styles.heroWrapper}>
       <ImageBackground
@@ -32,7 +35,7 @@ const SearchBar: React.FC = () => {
           locations={[0, 0.4, 1]}
           style={StyleSheet.absoluteFillObject}
         />
-
+ 
         {/* Top Bar */}
         <Animated.View entering={homeAnimations.searchBar} style={styles.topBar}>
           <View style={styles.logoContainer}>
@@ -49,7 +52,7 @@ const SearchBar: React.FC = () => {
             </TouchableOpacity>
           </View>
         </Animated.View>
-
+ 
         {/* Hero Text */}
         <View style={styles.heroTextContainer}>
           <Text style={styles.heroTitle}>Travel more, for less</Text>
@@ -57,11 +60,17 @@ const SearchBar: React.FC = () => {
             Flights, stays and experiences combined with AI
           </Text>
         </View>
-
+ 
         {/* Search Card */}
-        <Animated.View entering={homeAnimations.categories} style={styles.searchCard}>
+        <Animated.View
+          entering={homeAnimations.categories}
+          style={[styles.searchCard, isMobile && styles.searchCardMobile]}
+        >
           {/* Where */}
-          <TouchableOpacity style={styles.searchSection} activeOpacity={0.7}>
+          <TouchableOpacity
+            style={[styles.searchSection, isMobile && { flex: 0 }]}
+            activeOpacity={0.7}
+          >
             <View style={styles.searchIconCircle}>
               <Ionicons name="location-outline" size={18} color={colors.primary} />
             </View>
@@ -70,11 +79,18 @@ const SearchBar: React.FC = () => {
               <Text style={styles.searchValue}>Anywhere</Text>
             </View>
           </TouchableOpacity>
-
-          <View style={styles.searchDivider} />
-
+ 
+          {isMobile ? (
+            <View style={styles.searchDividerHorizontal} />
+          ) : (
+            <View style={styles.searchDivider} />
+          )}
+ 
           {/* When */}
-          <TouchableOpacity style={styles.searchSection} activeOpacity={0.7}>
+          <TouchableOpacity
+            style={[styles.searchSection, isMobile && { flex: 0 }]}
+            activeOpacity={0.7}
+          >
             <View style={styles.searchIconCircle}>
               <Ionicons name="calendar-outline" size={18} color={colors.primary} />
             </View>
@@ -83,11 +99,18 @@ const SearchBar: React.FC = () => {
               <Text style={styles.searchValue}>Anytime</Text>
             </View>
           </TouchableOpacity>
-
-          <View style={styles.searchDivider} />
-
+ 
+          {isMobile ? (
+            <View style={styles.searchDividerHorizontal} />
+          ) : (
+            <View style={styles.searchDivider} />
+          )}
+ 
           {/* Travelers */}
-          <TouchableOpacity style={styles.searchSectionSmall} activeOpacity={0.7}>
+          <TouchableOpacity
+            style={[styles.searchSectionSmall, isMobile && { flex: 0 }]}
+            activeOpacity={0.7}
+          >
             <View style={styles.searchIconCircle}>
               <Ionicons name="people-outline" size={18} color={colors.primary} />
             </View>
@@ -96,9 +119,12 @@ const SearchBar: React.FC = () => {
               <Text style={styles.searchValue}>1 traveller</Text>
             </View>
           </TouchableOpacity>
-
+ 
           {/* Search Button */}
-          <TouchableOpacity style={styles.searchButton} activeOpacity={0.8}>
+          <TouchableOpacity
+            style={[styles.searchButton, isMobile && styles.searchButtonMobile]}
+            activeOpacity={0.8}
+          >
             <Ionicons name="search" size={18} color={colors.white} />
             <Text style={styles.searchButtonText}>Search</Text>
           </TouchableOpacity>
@@ -248,6 +274,24 @@ const styles = StyleSheet.create({
   searchButtonText: {
     ...typography.captionMedium,
     color: colors.white,
+  },
+  searchCardMobile: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: spacing.md,
+    paddingVertical: spacing.lg,
+    borderRadius: borderRadius.xl,
+    marginBottom: -60,
+  },
+  searchDividerHorizontal: {
+    height: 1,
+    backgroundColor: colors.borderLight,
+    marginVertical: spacing.xxs,
+  },
+  searchButtonMobile: {
+    marginLeft: 0,
+    marginTop: spacing.sm,
+    justifyContent: 'center',
   },
 });
 

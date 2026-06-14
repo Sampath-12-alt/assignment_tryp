@@ -30,7 +30,8 @@ export const hp = (size: number): number => {
 export const getNumColumns = (width: number): number => {
   if (width > 1024) return 4;
   if (width > 768) return 3;
-  return 2;
+  if (width > 480) return 2;
+  return 1;
 };
 
 /**
