@@ -425,7 +425,6 @@ const styles = StyleSheet.create({
 
   // ─── Route Timeline ───
   routeContainer: {
-    paddingLeft: spacing.sm,
     marginBottom: spacing.xxl,
     backgroundColor: colors.white,
     borderRadius: borderRadius.lg,
